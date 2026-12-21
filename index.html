@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#191 Job Portal - Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="15" width="38" height="26" rx="4" fill="none" stroke="#f0b84a" stroke-width="3.2"/><path d="M17 15v-3a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v3" fill="none" stroke="#dbe7f5" stroke-width="3.2"/><path d="M5 26h38" stroke="#dbe7f5" stroke-width="3.2"/><rect x="20" y="23" width="8" height="6" rx="1.5" fill="#f0b84a"/></svg>
+    <div>
+      <h1>RozgaarSetu</h1>
+      <p class="sub">#191 | Job Portal | <span class="lvl">Advanced</span></p>
+    </div>
+  </div>
+  <div class="head-stats">
+    <div><strong id="statJobs">-</strong><span>Open jobs</span></div>
+    <div><strong id="statCompanies">-</strong><span>Companies</span></div>
+    <div><strong id="statApps">-</strong><span>Your applications</span></div>
+    <div><strong id="statSaved">-</strong><span>Saved jobs</span></div>
+  </div>
+</header>
+
+<div class="banner">Demo job portal with sample job listings and sample companies. These are not real vacancies, no employer receives your application, and no job is offered here. Applications and jobs you post stay in this browser only.</div>
+
+<nav class="tabs" aria-label="Sections">
+  <button type="button" class="tab active" data-tab="jobs">Find Jobs</button>
+  <button type="button" class="tab" data-tab="applications">My Applications <span id="appsBadge" class="badge">0</span></button>
+  <button type="button" class="tab" data-tab="post">Post a Job (Employer)</button>
+</nav>
+
+<main>
+  <section id="tab-jobs" class="tabpane active">
+    <div class="filters panel">
+      <input id="search" type="search" placeholder="Search title, company, or skill (e.g. React)..." aria-label="Search jobs">
+      <select id="fPlace" aria-label="Location or work mode"></select>
+      <select id="fType" aria-label="Job type">
+        <option value="All">All job types</option><option>Full-time</option><option>Part-time</option>
+        <option>Internship</option><option>Contract</option>
+      </select>
+      <select id="fCat" aria-label="Category"></select>
+      <select id="fExp" aria-label="Experience">
+        <option value="any">Any experience</option>
+        <option value="fresher">Fresher friendly (0-1 yr)</option>
+        <option value="mid">1-4 years</option>
+        <option value="senior">4+ years</option>
+      </select>
+      <label class="budget">Min salary <strong id="salaryLabel">Any</strong>
+        <input id="fSalary" type="range" min="0" max="8" step="1" value="0" aria-label="Minimum salary in lakh per annum">
+      </label>
+      <select id="sortSel" aria-label="Sort jobs">
+        <option value="newest">Sort: Newest first</option>
+        <option value="salaryDesc">Salary: High to Low</option>
+        <option value="salaryAsc">Salary: Low to High</option>
+        <option value="title">Title: A to Z</option>
+      </select>
+      <label class="chk"><input id="savedOnly" type="checkbox"> Saved only</label>
+      <button type="button" id="btnResetFilters" class="mini">Reset filters</button>
+    </div>
+    <p id="resultCount" class="muted"></p>
+    <div id="jobList" class="job-list"></div>
+    <p id="jobsEmpty" class="empty" hidden>No job matches these filters. Lower the minimum salary or reset filters.</p>
+  </section>
+
+  <section id="tab-applications" class="tabpane">
+    <div class="panel">
+      <div class="panel-head"><h2>My Applications (demo, this browser only)</h2>
+        <button type="button" id="btnClearApps" class="mini danger">Clear all</button>
+      </div>
+      <p class="muted">Status here is simulated by you for practice. No employer sees or updates these applications.</p>
+      <div id="appList"></div>
+      <p id="appsEmpty" class="empty">No applications yet. Open a job and apply.</p>
+    </div>
+  </section>
+
+  <section id="tab-post" class="tabpane">
+    <div class="two-col">
+      <div class="panel">
+        <h2 id="postTitle">Post a Job (demo employer)</h2>
+        <p class="muted">Your job appears in Find Jobs instantly and is saved in this browser. It is not published anywhere and no candidate will apply.</p>
+        <form id="postForm" novalidate>
+          <label>Job title
+            <input id="pjTitle" type="text" placeholder="e.g. Frontend Developer">
+            <span class="err" id="err-pjTitle"></span>
+          </label>
+          <label>Company name
+            <input id="pjCompany" type="text" placeholder="e.g. Acme Technologies">
+            <span class="err" id="err-pjCompany"></span>
+          </label>
+          <div class="form-row">
+            <label>City / mode
+              <select id="pjPlace"></select>
+              <span class="err" id="err-pjPlace"></span>
+            </label>
+            <label>Job type
+              <select id="pjType"><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Contract</option></select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Category
+              <select id="pjCat"></select>
+            </label>
+            <label>Openings
+              <input id="pjOpenings" type="number" min="1" max="100" step="1" placeholder="e.g. 2">
+              <span class="err" id="err-pjOpenings"></span>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Experience min (years)
+              <input id="pjExpMin" type="number" min="0" max="30" step="1" placeholder="e.g. 1">
+              <span class="err" id="err-pjExpMin"></span>
+            </label>
+            <label>Experience max (years)
+              <input id="pjExpMax" type="number" min="0" max="30" step="1" placeholder="e.g. 3">
+              <span class="err" id="err-pjExpMax"></span>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Salary min (INR per year)
+              <input id="pjSalMin" type="number" min="1" step="1000" placeholder="e.g. 600000">
+              <span class="err" id="err-pjSalMin"></span>
+            </label>
+            <label>Salary max (INR per year)
+              <input id="pjSalMax" type="number" min="1" step="1000" placeholder="e.g. 900000">
+              <span class="err" id="err-pjSalMax"></span>
+            </label>
+          </div>
+          <label>Skills (comma separated, at least 2)
+            <input id="pjSkills" type="text" placeholder="e.g. React, JavaScript, CSS">
+            <span class="err" id="err-pjSkills"></span>
+          </label>
+          <label>Job description
+            <textarea id="pjDesc" rows="4" placeholder="Role, responsibilities, team, growth..."></textarea>
+            <span class="err" id="err-pjDesc"></span>
+          </label>
+          <p id="postMsg" class="msg" role="status"></p>
+          <div class="btn-row">
+            <button type="submit" class="btn primary" id="btnPostSubmit">Publish Demo Job</button>
+            <button type="button" class="btn ghost" id="btnPostCancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Jobs You Posted</h2>
+        <div id="myJobs"></div>
+        <p id="myJobsEmpty" class="empty">You have not posted any job yet.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="modalBack" class="modal-back" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" id="modalClose" class="modal-close" aria-label="Close job details">Close</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  <p>RozgaarSetu is a demo job portal. Sample listings only - no real vacancy, application, interview, or offer happens here.</p>
+  <p class="credit">Built by MITHAIGHAR TOUFIQ</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
