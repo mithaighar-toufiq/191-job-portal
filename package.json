@@ -1,0 +1,15 @@
+{
+  "name": "191-job-portal",
+  "version": "1.0.0",
+  "description": "191 Job Portal - Express REST API backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "MITHAIGHAR TOUFIQ",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
